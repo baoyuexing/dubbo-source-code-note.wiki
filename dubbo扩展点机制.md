@@ -115,10 +115,7 @@ public class Main {
 dubbo扩展的JDK的SPI机制，就可以避免这样的问题。配了哪些，才会去加载哪些。
 
     下面我们来看一下可能是我们遇到的第一个扩展点Container的实现步骤。
-```java
-    private static final ExtensionLoader<Container> loader = ExtensionLoader.getExtensionLoader(Container.class);
-```
-我们跟一下上面的代码。
+扩展接口Container源码如下。必须带有SPI注解，注解里面的值，是默认实现，在ExtensionLoader源码去细讲。
 ```java
 
 /**
@@ -141,6 +138,46 @@ public interface Container {
 
 }
 ```
+我们跟一下下面这段代码。
+```java
+private static final ExtensionLoader<Container> loader = ExtensionLoader.getExtensionLoader(Container.class);
+```
+1. 我们先大致看一下ExtensionLoader这个类
+    * ExtensionLoader有一个private的构造函数，并通过getExtensionLoader这个镜头方法返回实例，是一个单例工厂类。
+    * 一个扩展接口对应一个ExtensionLoader实例，也就是说最终我们加载了多少个扩展接口(注意是扩展接口，而不是扩展实现类)，就多少个实例；
+    * 关键static final变量，所有实例共享
+```java
+    private static final ConcurrentMap<Class<?>, ExtensionLoader<?>> EXTENSION_LOADERS = new ConcurrentHashMap<Class<?>, ExtensionLoader<?>>();
+
+    private static final ConcurrentMap<Class<?>, Object> EXTENSION_INSTANCES = new ConcurrentHashMap<Class<?>, Object>();
+```
+    * final变量，单个实例共享，每一个扩展接口对应的ExtensionLoader都不一样
+```java
+    //扩展接口名称
+    private final Class<?> type;
+    
+    private final ExtensionFactory objectFactory;
+
+    private final ConcurrentMap<Class<?>, String> cachedNames = new ConcurrentHashMap<Class<?>, String>();
+
+    private final Holder<Map<String, Class<?>>> cachedClasses = new Holder<Map<String, Class<?>>>();
+
+    private final Map<String, Activate> cachedActivates = new ConcurrentHashMap<String, Activate>();
+    private final ConcurrentMap<String, Holder<Object>> cachedInstances = new ConcurrentHashMap<String, Holder<Object>>();
+    private final Holder<Object> cachedAdaptiveInstance = new Holder<Object>();
+    private volatile Class<?> cachedAdaptiveClass = null;
+    private String cachedDefaultName;
+    private volatile Throwable createAdaptiveInstanceError;
+
+    private Set<Class<?>> cachedWrapperClasses;
+
+    private Map<String, IllegalStateException> exceptions = new ConcurrentHashMap<String, IllegalStateException>();
+
+```
+ExtensionLoader实例。
+* getExtensionLoader(Container.class)
+  * 
+
 
 暂时约定，
 dubbo的容器，也是基于spring的方式，当然可以利用Tomcat或者jetty的方式，但是不建议，因为spring容器就完全可以满足dubbo服务暴露的功能，而不需要那些web容器的其他功能，避免资源浪费，!基于servlet的那一套规则!。
