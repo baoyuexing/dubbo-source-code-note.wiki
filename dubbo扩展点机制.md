@@ -97,11 +97,17 @@ public class Main {
 1. 扩展接口 com.alibaba.dubbo.container.Container
 2. 扩展配置 dubbo.container = log4j,spring
 3. 已知扩展实现 
-* com.alibaba.dubbo.container.log4j.Log4jContainer【log4j的日志初始工作，当多进程启动时，做日志隔离】
-* com.alibaba.dubbo.container.logback.LogbackContainer【logback的日志初始工作】
-* com.alibaba.dubbo.container.spring.SpringContainer[spring容器的启动，使用spring容器来实现aop与ioc]
-* com.alibaba.dubbo.container.jetty.JettyContainer[启动一个Servlet Web容器，提供了一个web页面，做一些监控之类的时期，注意：在写HttpResponse的时候，也是用SPI机制，不同的请求页面经过PageServlet交个不同的PageHandler去实现]
+* com.alibaba.dubbo.container.log4j.Log4jContainer
+         log4j的日志初始工作，当多进程启动时，做日志隔离
+* com.alibaba.dubbo.container.logback.LogbackContainer
+         logback的日志初始工作
+* com.alibaba.dubbo.container.spring.SpringContainer
+         spring容器的启动，使用spring容器来实现aop与ioc，**【这个配置，往往是必选的】**
+* com.alibaba.dubbo.container.jetty.JettyContainer 
+         启动一个Servlet Web容器，提供了一个web页面，做一些监控之类的时期，注意：在写HttpResponse的时候，也是用SPI机制，不同的请 
+      求页面经过PageServlet交个不同的PageHandler去实现
 * com.alibaba.dubbo.monitor.simple.RegistryContainer
+        
 
 
 我们来看一下，可能是我们见过的第一个扩展点Container。
