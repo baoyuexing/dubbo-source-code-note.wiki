@@ -107,8 +107,10 @@ public class Main {
       求页面经过PageServlet交个不同的PageHandler去实现
 * com.alibaba.dubbo.monitor.simple.RegistryContainer
 
-    我们来想一个这样的问题，上面是dubbo支持的容器，log4j、logback、spring、jetty、registry，那么dubbo是如何通过配置的方式来实现容器的可扩展的呢？假如给你做你怎么做呢？
-
+我们来想一个这样的问题，上面是dubbo支持的容器，包括log4j、logback、spring、jetty、registry，那么dubbo是如何通过配置的方式来实现容器的可扩展的呢？假如给你做你怎么做呢？
+1. spring的API(Application Programming Interface、应用编程接口)方式,接口多实现类的动态调动；
+2. JDK标准的SPI(Service Provider Interface、)机制
+但是他们都是有一个问题，会一次性实例化扩展点所有实现，如果有扩展实现初始化很耗时，但如果没用上，也会很耗时。
 
 我们来看一下，可能是我们见过的第一个扩展点Container。
 ```java
