@@ -92,7 +92,6 @@ public class Main {
 }
 ```
 ## dubbo容器的可扩展功能实现
-我们来想一个这样的问题，我们知道dubbo支持不同的容器类型，有log4j、logback、spring、jetty、registry，那么如何通过自定义的方式来选择哪一种或者哪几种组合的方式实现呢？
 首先，明确下面几个概念，
 1. 扩展接口 com.alibaba.dubbo.container.Container
 2. 扩展配置 dubbo.container = log4j,spring
@@ -107,7 +106,8 @@ public class Main {
          启动一个Servlet Web容器，提供了一个web页面，做一些监控之类的时期，注意：在写HttpResponse的时候，也是用SPI机制，不同的请 
       求页面经过PageServlet交个不同的PageHandler去实现
 * com.alibaba.dubbo.monitor.simple.RegistryContainer
-        
+
+    我们来想一个这样的问题，上面是dubbo支持的容器，log4j、logback、spring、jetty、registry，那么dubbo是如何通过配置的方式来实现容器的可扩展的呢？假如给你做你怎么做呢？
 
 
 我们来看一下，可能是我们见过的第一个扩展点Container。
