@@ -9,7 +9,9 @@
     }
 ```
 ## spring是如何获取Bean对象的？
-
+```java
+HelloWorld obj = (HelloWorld) context.getBean("helloWorld");
+```
 # dubbo的几个简单问题
 ## dubbo是如何启动容器的？
 dubbo的容器，也是基于spring的方式，当然可以利用Tomcat或者jetty的方式，但是不建议，因为spring容器就完全可以满足dubbo服务暴露的功能，而不需要那些web容器的其他功能，避免资源浪费，!基于servlet的那一套规则!。
