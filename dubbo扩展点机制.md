@@ -151,11 +151,13 @@ private static final ExtensionLoader<Container> loader = ExtensionLoader.getExte
 
     private static final ConcurrentMap<Class<?>, Object> EXTENSION_INSTANCES = new ConcurrentHashMap<Class<?>, Object>();
 ```
-    * final变量，单个实例共享，每一个扩展接口对应的ExtensionLoader都不一样
+
+    * 所有的final变量，单个实例共享，每一个扩展接口对应的ExtensionLoader都不一样
+
 ```java
     //扩展接口名称
     private final Class<?> type;
-    
+    //也是一个扩展接口，用于注入扩展接口中需要注入的类，实现dubbo的扩展点的自动注入
     private final ExtensionFactory objectFactory;
 
     private final ConcurrentMap<Class<?>, String> cachedNames = new ConcurrentHashMap<Class<?>, String>();
@@ -175,8 +177,10 @@ private static final ExtensionLoader<Container> loader = ExtensionLoader.getExte
 
 ```
 ExtensionLoader实例。
-* getExtensionLoader(Container.class)
-  * 
+* getExtensionLoader(Container.class)【将返回的实例放到EXTENSION_LOADERS变量中】
+  * new ExtensionLoader<T>(type)  【初始化type与objectFactory变量，初始化objectFactory变量的时候有一点点的绕。假如这个接口不是ExtensionFactory，就需要初始化这样的一个objectFactory，否则就需要，具体后面会将】
+
+
 
 
 暂时约定，
