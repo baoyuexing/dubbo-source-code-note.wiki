@@ -1,5 +1,13 @@
 # spring的几个简单问题。
 ## spring是如何启动容器的？
+`
+    public static void main(String[] args) throws Exception {
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext(new String[]{"META-INF/spring/dubbo-demo-provider.xml"});
+        context.start();
+
+        System.in.read(); // 按任意键退出
+    }
+`
 ## spring是如何获取Bean对象的？
 
 # dubbo的几个简单问题
