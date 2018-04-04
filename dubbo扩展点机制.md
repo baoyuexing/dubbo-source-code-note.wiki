@@ -1,5 +1,6 @@
 # spring的几个简单问题。
 ## spring是如何启动容器的？
+常见的一种在本地使用main方法启动spring的方法
 ```java
     public static void main(String[] args) throws Exception {
         ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext(new String[]{"META-INF/spring/dubbo-demo-provider.xml"});
