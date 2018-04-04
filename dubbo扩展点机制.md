@@ -75,7 +75,7 @@ public class Main {
             logger.error(e.getMessage(), e);
             System.exit(1);
         }
-        //4. 用一个死循环，hold保留主线程；
+        //4. 用一个死循环，保留主线程；
         synchronized (Main.class) {
             while (running) {
                 try {
@@ -88,11 +88,6 @@ public class Main {
 
 }
 ```
-
-
-
-
-
 
 dubbo的容器，也是基于spring的方式，当然可以利用Tomcat或者jetty的方式，但是不建议，因为spring容器就完全可以满足dubbo服务暴露的功能，而不需要那些web容器的其他功能，避免资源浪费，!基于servlet的那一套规则!。
 看一下Main.main()方法。
