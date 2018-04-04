@@ -91,7 +91,7 @@ public class Main {
 
 }
 ```
-
+## dubbo容器的可扩展功能实现
 我们来想一个这样的问题，我们知道dubbo支持不同的容器类型，有log4j、logback、spring、jetty、registry，那么如何通过自定义的方式来选择哪一种或者哪几种组合的方式实现呢？
 首先，明确下面几个概念，
 1. 扩展接口 com.alibaba.dubbo.container.Container
