@@ -20,12 +20,14 @@ HelloWorld obj = (HelloWorld) context.getBean("helloWorld");
 ```java
 public class Main {
 
+    //在dubbo.properties中配置， 以配置dubbo.container=log4j,spring为例
     public static final String CONTAINER_KEY = "dubbo.container";
 
     public static final String SHUTDOWN_HOOK_KEY = "dubbo.shutdown.hook";
 
     private static final Logger logger = LoggerFactory.getLogger(Main.class);
-
+    
+    //整个dubbo，最先使用ExtensionLoader的地方
     private static final ExtensionLoader<Container> loader = ExtensionLoader.getExtensionLoader(Container.class);
 
     private static volatile boolean running = true;
@@ -39,6 +41,7 @@ public class Main {
             }
             //2. 使用Container接口的ExtensionLoader中获取具体的Container实现类；
             final List<Container> containers = new ArrayList<Container>();
+            //agrs中有两个值 "log4j,spring"
             for (int i = 0; i < args.length; i++) {
                 containers.add(loader.getExtension(args[i]));
             }
