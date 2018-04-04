@@ -32,11 +32,12 @@ public class Main {
 
     public static void main(String[] args) {
         try {
+            //1. 从dubbo.properties里面读取dubbo.container这个配置；
             if (args == null || args.length == 0) {
                 String config = ConfigUtils.getProperty(CONTAINER_KEY, loader.getDefaultExtensionName());
                 args = Constants.COMMA_SPLIT_PATTERN.split(config);
             }
-
+            //2. 使用Container接口的ExtensionLoader中获取具体的Container实现类；
             final List<Container> containers = new ArrayList<Container>();
             for (int i = 0; i < args.length; i++) {
                 containers.add(loader.getExtension(args[i]));
@@ -44,6 +45,7 @@ public class Main {
             logger.info("Use container type(" + Arrays.toString(args) + ") to run dubbo serivce.");
 
             if ("true".equals(System.getProperty(SHUTDOWN_HOOK_KEY))) {
+                //5. 当主线程被外部终止时，会触发 shutdownhook，执行Container的stop与close方法
                 Runtime.getRuntime().addShutdownHook(new Thread() {
                     public void run() {
                         for (Container container : containers) {
@@ -55,13 +57,14 @@ public class Main {
                             }
                             synchronized (Main.class) {
                                 running = false;
+                                //6.通知下面的锁操作，主线程正常走完代码，并最终停止。
                                 Main.class.notify();
                             }
                         }
                     }
                 });
             }
-
+            //3. 执行Container接口的start方法；
             for (Container container : containers) {
                 container.start();
                 logger.info("Dubbo " + container.getClass().getSimpleName() + " started!");
@@ -72,6 +75,7 @@ public class Main {
             logger.error(e.getMessage(), e);
             System.exit(1);
         }
+        //4. 用一个死循环，hold保留主线程；
         synchronized (Main.class) {
             while (running) {
                 try {
@@ -85,11 +89,10 @@ public class Main {
 }
 ```
 
-1. 从dubbo.properties里面读取dubbo.container这个配置；
-2. 使用Container接口的ExtensionLoader中获取具体的Container实现类；
-3. 执行Container接口的start方法；
-4. 用一个死循环，hold保留主线程；
-5. 当主线程被外部终止时，会触发 shutdownhook，执行Container的stop与close方法，并通知主线程正常走完代码，并最终停止。
+
+
+
+
 
 dubbo的容器，也是基于spring的方式，当然可以利用Tomcat或者jetty的方式，但是不建议，因为spring容器就完全可以满足dubbo服务暴露的功能，而不需要那些web容器的其他功能，避免资源浪费，!基于servlet的那一套规则!。
 看一下Main.main()方法。
