@@ -198,8 +198,12 @@ for (int i = 0; i < args.length; i++) {
        * loadExtensionClasses()    --扩展接口的所有的class文件
          * loadFile()    --从三个路径下，查找class文件
     * clazz.newInstance()   --创建指定class的instance
-    * injectExtension(instace)    --注入
+    * injectExtension(instace)    --注入属性Ioc
       * objectFactory.getExtension(pt, property)    --反射的方式，解析setXxx(Xxx xxx)方法，注入Xxx实例
+    * injectExtension((T) wrapperClass.getConstructor(type).newInstance(instance));   --对实例进行层层包装，最终返回一个包装过后的instance
+具体介绍一下loadFile方法
+
+比如说，配置了 dubbo.container = log4j,spring，就会拿到 SpringContainer与Log4jContainer.
 
 暂时约定，
 dubbo的容器，也是基于spring的方式，当然可以利用Tomcat或者jetty的方式，但是不建议，因为spring容器就完全可以满足dubbo服务暴露的功能，而不需要那些web容器的其他功能，避免资源浪费，!基于servlet的那一套规则!。
