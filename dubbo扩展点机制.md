@@ -1,4 +1,4 @@
-# spring的几个简单问题。
+# spring的几个问题。
 ## spring是如何启动容器的？
 常见的一种在本地使用main方法启动spring的方法
 ```java
@@ -14,9 +14,9 @@
 ```java
 HelloWorld obj = (HelloWorld) context.getBean("helloWorld");
 ```
-# dubbo的几个简单问题
+# dubbo的几个问题
 ## dubbo是如何启动容器的？
-这个大家应该都知道，通过com.alibaba.dubbo.container.Main.main方法来启动的。里面大概有几个步骤
+这个大家应该都知道，通过com.alibaba.dubbo.container.Main.main方法来启动的。
 ```java
 public class Main {
 
@@ -91,6 +91,25 @@ public class Main {
 
 }
 ```
+
+我们来想一个这样的问题，我们知道dubbo支持不同的容器类型，有log4j、logback、spring、jetty、registry，那么如何通过自定义的方式来选择哪一种或者哪几种组合的方式实现呢？
+首先，明确下面几个概念，
+1. 扩展接口 com.alibaba.dubbo.container.Container
+2. 扩展配置 dubbo.container = log4j,spring
+3. 已知扩展实现 
+* com.alibaba.dubbo.container.log4j.Log4jContainer[log4j的日志初始工作]
+* com.alibaba.dubbo.container.logback.LogbackContainer[logback的日志初始工作]
+* com.alibaba.dubbo.container.spring.SpringContainer[spring容器的启动]
+* com.alibaba.dubbo.container.jetty.JettyContainer[]
+* com.alibaba.dubbo.monitor.simple.RegistryContainer
+
+
+我们来看一下，可能是我们见过的第一个扩展点Container。
+```java
+    private static final ExtensionLoader<Container> loader = ExtensionLoader.getExtensionLoader(Container.class);
+```
+1. 
+
 暂时约定，
 dubbo的容器，也是基于spring的方式，当然可以利用Tomcat或者jetty的方式，但是不建议，因为spring容器就完全可以满足dubbo服务暴露的功能，而不需要那些web容器的其他功能，避免资源浪费，!基于servlet的那一套规则!。
 看一下Main.main()方法。
