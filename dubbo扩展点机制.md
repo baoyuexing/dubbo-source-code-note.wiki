@@ -1,5 +1,5 @@
-# spring的几个问题。
-## spring是如何启动容器的？
+# spring的几个问题
+## spring是如何启动容器的
 常见的一种在本地使用main方法启动spring的方法
 ```java
     public static void main(String[] args) throws Exception {
@@ -10,7 +10,7 @@
         context.close();
     }
 ```
-## spring是如何获取Bean对象的？
+## spring是如何获取Bean对象的
 ```java
 HelloWorld obj = (HelloWorld) context.getBean("helloWorld");
 ```
