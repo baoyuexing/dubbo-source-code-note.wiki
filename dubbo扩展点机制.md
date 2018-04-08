@@ -201,6 +201,9 @@ for (int i = 0; i < args.length; i++) {
     * injectExtension(instace)    --注入属性Ioc
       * objectFactory.getExtension(pt, property)    --反射的方式，解析setXxx(Xxx xxx)方法，注入Xxx实例
     * injectExtension((T) wrapperClass.getConstructor(type).newInstance(instance));   --对实例进行层层包装，最终返回一个包装过后的instance
+* 
+上面总体逻辑就是
+![getExtension方法](https://pan.baidu.com/s/1DzvgH_cAmcFxdX70bdaOSg)
 具体介绍一下loadFile方法
 
 比如说，配置了 dubbo.container = log4j,spring，就会拿到 SpringContainer与Log4jContainer.
