@@ -211,13 +211,18 @@ _图片_
     private static final String DUBBO_DIRECTORY = "META-INF/dubbo/";
     private static final String DUBBO_INTERNAL_DIRECTORY = DUBBO_DIRECTORY + "internal/";
     //...
+    Map<String, Class<?>> extensionClasses = new HashMap<String, Class<?>>();
     loadFile(extensionClasses, DUBBO_INTERNAL_DIRECTORY);
     loadFile(extensionClasses, DUBBO_DIRECTORY);
     loadFile(extensionClasses, SERVICES_DIRECTORY);
-    //...
+    return extensionClasses;
 ```
 从上面三个路径下加载dubbo扩展点的配置。我们以DUBBO_INTERNAL_DIRECTORY路径下的配置文件为例，说明下dubbo下扩展的配置。
-1. 扩展接口实现类
+1. 扩展接口实现类，实现Container接口，例如SpringContainer.java 
+2. 在资源META-INF.dubbo.internal文件夹下，有一个以Container接口全路径名称为名字的文件；
+3. 上述文件名中内容格式为 {key}={value}，key为扩展点实现类的配置名称，例如spring、log4j等；value为SpringContainer类的全路径名称
+loadFile中就是以这样的规则，解析这样的配置文件，并放到extensionClasses这样的Map中返回，extensionClasses的key是这个{key},value是这个{value}对应的class。
+
 比如说，配置了 dubbo.container = log4j,spring，就会拿到 SpringContainer与Log4jContainer.
 
 暂时约定，
