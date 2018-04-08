@@ -201,11 +201,23 @@ for (int i = 0; i < args.length; i++) {
     * injectExtension(instace)    --注入属性Ioc
       * objectFactory.getExtension(pt, property)    --反射的方式，解析setXxx(Xxx xxx)方法，注入Xxx实例
     * injectExtension((T) wrapperClass.getConstructor(type).newInstance(instance));   --对实例进行层层包装，最终返回一个包装过后的instance
-* 
+ 
 上面总体逻辑就是
-![getExtension方法](https://pan.baidu.com/s/1DzvgH_cAmcFxdX70bdaOSg)
+_图片_
 具体介绍一下loadFile方法
-
+```java
+    //...
+    private static final String SERVICES_DIRECTORY = "META-INF/services/";
+    private static final String DUBBO_DIRECTORY = "META-INF/dubbo/";
+    private static final String DUBBO_INTERNAL_DIRECTORY = DUBBO_DIRECTORY + "internal/";
+    //...
+    loadFile(extensionClasses, DUBBO_INTERNAL_DIRECTORY);
+    loadFile(extensionClasses, DUBBO_DIRECTORY);
+    loadFile(extensionClasses, SERVICES_DIRECTORY);
+    //...
+```
+从上面三个路径下加载dubbo扩展点的配置。我们以DUBBO_INTERNAL_DIRECTORY路径下的配置文件为例，说明下dubbo下扩展的配置。
+1. 扩展接口实现类
 比如说，配置了 dubbo.container = log4j,spring，就会拿到 SpringContainer与Log4jContainer.
 
 暂时约定，
