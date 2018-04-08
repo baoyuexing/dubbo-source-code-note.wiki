@@ -275,20 +275,30 @@ if (clazz.isAnnotationPresent(Adaptive.class)) {
 2. 在资源META-INF.dubbo.internal文件夹下，有一个以Container接口全路径名称为名字的文件；
 3. 上述文件名中内容格式为 {key}={value}，key为扩展点实现类的配置名称，例如spring、log4j等；value为SpringContainer类的全路径名称
 loadFile中就是以这样的规则，解析这样的配置文件，并放到extensionClasses这样的Map中返回，extensionClasses的key是这个{key},value是这个{value}对应的class。
+
 这里面主要是四个逻辑，涉及到几种情况。
 _图片_
 
+### 拿到所有的配置的Container实例
+```java
+for (Container container : containers) {
+    container.start();
+    logger.info("Dubbo " + container.getClass().getSimpleName() + " started!");
+}
+```
+执行SpringContainer.java的start方法
+```java
 
-比如说，配置了 dubbo.container = log4j,spring，就会拿到 SpringContainer与Log4jContainer.
+    public void start() {
+        String configPath = ConfigUtils.getProperty(SPRING_CONFIG);
+        if (configPath == null || configPath.length() == 0) {
+            configPath = DEFAULT_SPRING_CONFIG;
+        }
+        context = new ClassPathXmlApplicationContext(configPath.split("[,\\s]+"));
+        context.start();
+    }
 
-暂时约定，
-dubbo的容器，也是基于spring的方式，当然可以利用Tomcat或者jetty的方式，但是不建议，因为spring容器就完全可以满足dubbo服务暴露的功能，而不需要那些web容器的其他功能，避免资源浪费，!基于servlet的那一套规则!。
-看一下Main.main()方法。
-由main方法来引入dubbo的spi机制。
-问题：dubbo是怎么找到spring的容器启动的呢？
-dubbo.container里面的spring配置，
-
-扩展接口
-文件目录:dubbo/internal/扩展接口的类名
-文件内容:key=接口类的实现类 【dubbo中扩展类】
-## dubbo是如何获取SPI对象的？
+```
+这个不是这篇文章最开始的那个问题的答案嘛，原来dubbo就是通过这么简单的方式的来启动spring容器的。
+这算是一个首尾呼应嘛~
+终于，终于，第一篇文章写完了~ 下面会继续讲解扩展点的其他几种情形。
