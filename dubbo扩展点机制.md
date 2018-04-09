@@ -106,10 +106,10 @@ public class Main {
     我们来想一个这样的问题，上面是dubbo支持的容器，包括log4j、logback、spring、jetty、registry，那么dubbo是如何通过配置的方式来实现容器的可扩展的呢？假如给你做你怎么做呢？
 * spring的API(Application Programming Interface、应用编程接口)方式,接口多实现类的动态调动；
 * JDK标准的SPI(Service Provider Interface、)机制
-
-    但是他们都是有一个问题，会一次性实例化扩展点所有实现，如果有扩展实现初始化很耗时，但如果没用上，也会很耗时。
-dubbo扩展的JDK的SPI机制，就可以避免这样的问题。配了哪些，才会去加载哪些。
-
+   dubbo的扩展点加载机制是从JDK的spi机制加强而来。
+   dubbo改进了JDK标准的SPI机制以下问题：
+* spring与JDK的SPI都会一次性实例化扩展点所有实现，如果有扩展实现初始化很耗时，但如果没用上，也会加载。
+* JDK的SPI机制不支持Ioc与Aop功能，而dubbo中的扩展点可以直接setter注入其他扩展点。【这个一部分，下面会有涉及，我们会在下一个文章中详细描述】
 ### 扩展接口Container源码
 关键说明，
 1. 必须带有SPI注解
@@ -284,7 +284,6 @@ for (Container container : containers) {
 ```
 执行SpringContainer.java的start方法
 ```java
-
     public void start() {
         String configPath = ConfigUtils.getProperty(SPRING_CONFIG);
         if (configPath == null || configPath.length() == 0) {
@@ -293,10 +292,7 @@ for (Container container : containers) {
         context = new ClassPathXmlApplicationContext(configPath.split("[,\\s]+"));
         context.start();
     }
-
 ```
-这个不是这篇文章最开始的那个问题的答案嘛，原来dubbo就是通过这么简单的方式的来启动spring容器的。
+    这个不是这篇文章最开始的那个问题的答案嘛，原来dubbo就是通过这么简单的方式的来启动spring容器的。这算是一个首尾呼应嘛~
 
-这算是一个首尾呼应嘛~
-
-终于，终于，第一篇文章写完了~ 下面会继续讲解扩展点的其他几种情形。
+    终于，终于，第一篇文章写完了~ 下篇文章会讲解扩展点是如何**注入**其他扩展点的。
