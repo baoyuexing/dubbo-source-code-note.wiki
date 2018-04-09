@@ -42,7 +42,7 @@ public class SpringContextUtil implements ApplicationContextAware {
 ### 如何实现IOC -> ExtensionLoader的injectExtension方法源码
 
 关键说明，
-1. 获取intance的所有方法，并解析以set方法开头的方法,例如setXxyy(Xxyy xxyy)。
+1. 获取instance的所有方法，并解析以set方法开头的方法,例如setXxyy(Xxyy xxyy)。
 2. 拿到set方法的入参类型Xxyy、属性名xxyy。
 3. 执行objectFactory.getExtension(pt, property)拿到Xxyy对应的实例。
 4. 通过反射执行set方法，注入Xxyy对象。
