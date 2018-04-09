@@ -1,1 +1,39 @@
-a
+# dubbo扩展点的Ioc
+    前文中，大致有提到一些有关Ioc与Aop的点：
+* 在讲解ExtensionLoader源码的时候，我们说过，每一个ExtensionLoader实例都有一个 objectFactory 属性，他是实现Ioc的关键；
+* 相比较于JDK的SPI机制，dubbo的SPI机制支持扩展通过setter的方式来注入其他扩展点。
+* 在调用ExtensionLoader的getExtension方法时，在获取了相应的class并创建了instance之后，通过injectExtension(intance)方法来通过setter的方式来注入其他扩展点。
+    ExtensionLoader的injectExtension方法源码
+关键说明，
+1. 获取intance的所有方法，并解析以set方法开头的方法,例如setXxyy(Xxyy xxyy)。
+2. 拿到set方法的入参类型Xxyy、属性名xxyy。
+3. 执行objectFactory.getExtension(pt, property)拿到Xxyy对应的实例。
+4. 通过反射执行set方法，注入Xxyy对象。
+```java
+    private T injectExtension(T instance) {
+        try {
+            if (objectFactory != null) {
+                for (Method method : instance.getClass().getMethods()) {
+                    if (method.getName().startsWith("set")
+                            && method.getParameterTypes().length == 1
+                            && Modifier.isPublic(method.getModifiers())) {
+                        Class<?> pt = method.getParameterTypes()[0];
+                        try {
+                            String property = method.getName().length() > 3 ? method.getName().substring(3, 4).toLowerCase() + method.getName().substring(4) : "";
+                            Object object = objectFactory.getExtension(pt, property);
+                            if (object != null) {
+                                method.invoke(instance, object);
+                            }
+                        } catch (Exception e) {
+                            logger.error("fail to inject via method " + method.getName()
+                                    + " of interface " + type.getName() + ": " + e.getMessage(), e);
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+        return instance;
+    }
+```
