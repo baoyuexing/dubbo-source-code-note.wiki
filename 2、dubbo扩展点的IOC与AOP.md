@@ -59,9 +59,42 @@
 * getAdaptiveExtension 获取带有Adaptive注解的扩展实现类
   * createAdaptiveExtension()创建实例
     * injectExtension() 自动注入IOC
-      * getAdaptiveExtensionClass().newInstance() 获得实例
+      * getAdaptiveExtensionClass().newInstance() 
         * getExtensionClasses() 解析所有的扩展点实现
           * loadExtensionClasses() 加载扩展类
-            * loadFile() 从固定的文件路径，解析加载对应的扩展点实现
+            * loadFile() 从固定的文件路径，解析加载对应的扩展点实现【上一篇已经说过，这个地方会加载几种情形的扩展实现类，包括拿到cachedAdaptiveClass对象】
 
-    
+ExtensionFactory的实现类AdaptiveExtensionFactory带有Adaptive标签，另外两个实现类SpiExtensionFactory、SpringExtensionFactory就是正常的实现类，也是我们见的最多的那种扩展点实现类。
+```java
+/**
+ * AdaptiveExtensionFactory
+ *
+ * @author william.liangf
+ */
+@Adaptive
+public class AdaptiveExtensionFactory implements ExtensionFactory {
+
+    private final List<ExtensionFactory> factories;
+
+    public AdaptiveExtensionFactory() {
+        ExtensionLoader<ExtensionFactory> loader = ExtensionLoader.getExtensionLoader(ExtensionFactory.class);
+        List<ExtensionFactory> list = new ArrayList<ExtensionFactory>();
+        for (String name : loader.getSupportedExtensions()) {
+            list.add(loader.getExtension(name));
+        }
+        factories = Collections.unmodifiableList(list);
+    }
+
+    public <T> T getExtension(Class<T> type, String name) {
+        for (ExtensionFactory factory : factories) {
+            T extension = factory.getExtension(type, name);
+            if (extension != null) {
+                return extension;
+            }
+        }
+        return null;
+    }
+
+}
+
+```
