@@ -172,7 +172,7 @@ public interface Container {
 
 ```
 结合Main类的使用，讲一下几个核心方法
-    1. getExtensionLoader返回ExtensionLoader实例
+     ### 1.核心方法 -> ExtensionLoader.getExtensionLoader 返回ExtensionLoader实例
 ```java
 private static final ExtensionLoader<Container> loader = ExtensionLoader.**getExtensionLoader**(Container.class);
 ```
@@ -181,7 +181,7 @@ private static final ExtensionLoader<Container> loader = ExtensionLoader.**getEx
   * new ExtensionLoader<T>(type)  【初始化type与objectFactory变量，初始化objectFactory变量的时候有一点点的绕。假如这个接口不是ExtensionFactory，就需要初始化这样的一个objectFactory，否则就需要，具体后面会将】
 获取ExtensionLoader实例结束
 
-    2. getExtension获得扩展实现
+     ### 2. 核心方法 -> ExtensionLoader.getExtension获得扩展实现
 注意此时已经拿到了扩展接口Container对应的那个ExtensionLoader实例了，在下面的处理中，基本都是更新这个实例的变量，而很少会更新类变量了。
 ```java
 for (int i = 0; i < args.length; i++) {
