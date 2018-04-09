@@ -5,7 +5,7 @@
 * 第三点 在调用ExtensionLoader的getExtension方法时，在获取了相应的class并创建了instance之后，通过injectExtension(intance)方法来通过setter的方式来注入其他扩展点。
 * 第四点 loadFile函数解析SPI配置时，假如这个类带@Adaptive注解，缓存到cachedAdaptiveClass。
 
-### ExtensionLoader的injectExtension方法源码
+### 如何实现IOC -> ExtensionLoader的injectExtension方法源码
 
 关键说明，
 1. 获取intance的所有方法，并解析以set方法开头的方法,例如setXxyy(Xxyy xxyy)。
@@ -55,7 +55,7 @@
     当type为ExtensionFactory.class时，即 objectFactory = null.
     我们可以看出，所有非ExtensionFactory.class扩展点接口都会执行ExtensionFactory对应的ExtensionLoader实例的getAdaptiveExtension()方法返回一个ExtensionFactory实例，即objectFactory对象。否则，objectFactory对象为null。
 
-### ExtensionLoader的getAdaptiveExtension方法源码
+### 核心方法 -> ExtensionLoader的getAdaptiveExtension方法源码
 
 
 
