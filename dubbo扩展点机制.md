@@ -10,10 +10,6 @@
         context.close();
     }
 ```
-## spring是如何获取Bean对象的
-```java
-HelloWorld obj = (HelloWorld) context.getBean("helloWorld");
-```
 # dubbo的几个问题
 ## dubbo是如何启动容器的？
 这个大家应该都知道，通过com.alibaba.dubbo.container.Main.main方法来启动的。
