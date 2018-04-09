@@ -1,10 +1,9 @@
 # dubbo扩展点的IOC
 ### 前文中，大致有提到一些有关IOC与AOP的点：
-* 在讲解ExtensionLoader源码的构造函数的时候，我们说过，每一个ExtensionLoader实例都有一个 objectFactory 属性，他是实现Ioc的关键；
-* 相比较于JDK的SPI机制，dubbo的SPI机制支持扩展通过setter的方式来注入其他扩展点。
-* 在调用ExtensionLoader的getExtension方法时，在获取了相应的class并创建了instance之后，通过injectExtension(intance)方法来通过setter的方式来注入其他扩展点。
-* loadFile函数解析spi配置时，假如这个类带@Adaptive注解，缓存到cachedAdaptiveClass。
-
+第一点 在讲解ExtensionLoader源码的构造函数的时候，我们说过，每一个ExtensionLoader实例都有一个 objectFactory 属性，他是实现Ioc的关键；
+第二点 相比较于JDK的SPI机制，dubbo的SPI机制支持扩展通过setter的方式来注入其他扩展点。
+第三点 在调用ExtensionLoader的getExtension方法时，在获取了相应的class并创建了instance之后，通过injectExtension(intance)方法来通过setter的方式来注入其他扩展点。
+第四点 loadFile函数解析SPI配置时，假如这个类带@Adaptive注解，缓存到cachedAdaptiveClass。
 ### ExtensionLoader的injectExtension方法源码
 
 关键说明，
@@ -42,8 +41,12 @@
 ```
     通过上面的方法，就可以将属性注入到instance中，实现自动装配(IOC)。下面我们来看一下 objectFactory.getExtension(pt, property)是如何工作的。
 
-    ### objectFactory属性
+### objectFactory属性
+
 关键说明，
+
 1. 它是ExtensionFactory类型的一个实例，也是一个扩展接口与Container.class一样。
-2. 只要是扩展接口,就肯定是先通过 ExtensionLoader.getExtensionLoader(ExtensionFactory.class)获得扩展接口对应的ExtensionLoader实例，然后通过getExtension来获取对应扩展接口的实现类。
+2. 只要是扩展接口,大部分都是先通过 ExtensionLoader.getExtensionLoader(ExtensionFactory.class)获得扩展接口对应的ExtensionLoader实例，然后执行getExtension来获取对应扩展接口的实现类。但是对于ExtensionFactory这个扩展接口，有一些例外。正如开篇第四点讲的，
+
+
     
