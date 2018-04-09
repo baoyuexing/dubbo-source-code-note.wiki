@@ -53,7 +53,9 @@
 
     因为此时type是Container.class，即
 objectFactory = ExtensionLoader.getExtensionLoader(ExtensionFactory.class).getAdaptiveExtension();
+
     当type为ExtensionFactory.class时，即 objectFactory = null.
+
     我们可以看出，所有非ExtensionFactory.class扩展点接口都会执行ExtensionFactory对应的ExtensionLoader实例的getAdaptiveExtension()方法返回一个ExtensionFactory实例，即objectFactory对象。否则，objectFactory对象为null。
 
 ### ExtensionLoader的getAdaptiveExtension方法源码
