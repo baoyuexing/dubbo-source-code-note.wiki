@@ -50,6 +50,7 @@
         objectFactory = (type == ExtensionFactory.class ? null : ExtensionLoader.getExtensionLoader(ExtensionFactory.class).getAdaptiveExtension());
     }
 ```
+
     因为此时type是Container.class，即
 objectFactory = ExtensionLoader.getExtensionLoader(ExtensionFactory.class).getAdaptiveExtension();
     当type为ExtensionFactory.class时，即 objectFactory = null.
