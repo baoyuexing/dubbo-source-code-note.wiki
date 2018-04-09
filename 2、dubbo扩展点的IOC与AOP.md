@@ -43,11 +43,20 @@
     通过上面的方法，就可以将属性注入到instance中，实现自动装配(IOC)。下面我们来看一下 objectFactory.getExtension(pt, property)是如何工作的。
 
 ### objectFactory属性
+    上篇文章中，提到在获取Container扩展点接口对应的ExtensionLoader的时候，会执行私有ExtensionLoader构造函数。
+```java
+    private ExtensionLoader(Class<?> type) {
+        this.type = type;
+        objectFactory = (type == ExtensionFactory.class ? null : ExtensionLoader.getExtensionLoader(ExtensionFactory.class).getAdaptiveExtension());
+    }
+```
+    因为此时type是Container.class，即
+objectFactory = ExtensionLoader.getExtensionLoader(ExtensionFactory.class).getAdaptiveExtension();
+    当type为ExtensionFactory.class时，即 objectFactory = null.
+    我们可以看出，所有非ExtensionFactory.class扩展点接口都会执行ExtensionFactory对应的ExtensionLoader实例的getAdaptiveExtension()方法返回一个ExtensionFactory实例，即objectFactory对象。否则，objectFactory对象为null。
 
-关键说明，
+### ExtensionLoader的getAdaptiveExtension方法源码
 
-1. 它是ExtensionFactory类型的一个实例，也是一个扩展接口与Container.class一样。
-2. 只要是扩展接口,大部分都是先通过 ExtensionLoader.getExtensionLoader(ExtensionFactory.class)获得扩展接口对应的ExtensionLoader实例，然后执行getExtension来获取对应扩展接口的实现类。但是对于ExtensionFactory这个扩展接口，有一些例外。正如开篇第四点讲的，
 
 
     
