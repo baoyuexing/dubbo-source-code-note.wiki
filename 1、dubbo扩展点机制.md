@@ -275,7 +275,7 @@ loadFile中就是以这样的规则，解析这样的配置文件，并放到ext
 这里面主要是四个逻辑，涉及到几种情况。
 _图片_
 
-### 拿到所有的配置的Container实例
+### 拿到所有配置的Container实例
 ```java
 for (Container container : containers) {
     container.start();
