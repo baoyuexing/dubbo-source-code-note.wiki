@@ -56,7 +56,12 @@
     我们可以看出，所有非ExtensionFactory.class扩展点接口都会执行ExtensionFactory对应的ExtensionLoader实例的getAdaptiveExtension()方法返回一个ExtensionFactory实例，即objectFactory对象。否则，objectFactory对象为null。
 
 ### 核心方法 -> ExtensionLoader的getAdaptiveExtension方法源码
-
-
+* getAdaptiveExtension 获取带有Adaptive注解的扩展实现类
+  * createAdaptiveExtension()创建实例
+    * injectExtension() 自动注入IOC
+      * getAdaptiveExtensionClass().newInstance() 获得实例
+        * getExtensionClasses() 解析所有的扩展点实现
+          * loadExtensionClasses() 加载扩展类
+            * loadFile() 从固定的文件路径，解析加载对应的扩展点实现
 
     
